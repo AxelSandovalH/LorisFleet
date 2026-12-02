@@ -115,6 +115,8 @@ const onScrollUi = () => {
   const max = document.documentElement.scrollHeight - innerHeight;
   bar.style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')';
   toTop.classList.toggle('show', scrollY > innerHeight * 0.8);
+  const fl = document.getElementById('flota');
+  if (fl && scrollY < fl.offsetTop - innerHeight * 0.55) links.querySelectorAll('a.active').forEach(x => x.classList.remove('active'));
 };
 onScrollUi();
 addEventListener('scroll', onScrollUi, { passive: true });
@@ -417,4 +419,14 @@ const TRIPS = {};
   q.addEventListener('input', filter);
   chips.forEach(c => c.addEventListener('click', () => { cat = c.dataset.c; chips.forEach(x => x.classList.toggle('active', x === c)); filter(); }));
   items.forEach(d => d.addEventListener('toggle', () => { if (d.open) items.forEach(o => { if (o !== d) o.open = false; }); }));
+})();
+
+// Por qué pescar con nosotros: la foto sigue al punto activo
+(() => {
+  const lis = [...document.querySelectorAll('.why-list li')];
+  const imgs = [...document.querySelectorAll('.why-media img')];
+  if (!lis.length || !imgs.length) return;
+  const set = i => { lis.forEach((l, n) => l.classList.toggle('on', n === i)); imgs.forEach((m, n) => m.classList.toggle('on', n === i)); };
+  const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) set(parseInt(e.target.dataset.i, 10)); }), { rootMargin: '-40% 0px -40% 0px' });
+  lis.forEach(l => { obs.observe(l); l.addEventListener('mouseenter', () => set(parseInt(l.dataset.i, 10))); });
 })();
