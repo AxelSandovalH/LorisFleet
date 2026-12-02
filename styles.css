@@ -529,3 +529,10 @@ h1,h2,h3{text-wrap:balance}
   .why-thumb{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;margin-bottom:18px}
 }
 @media (prefers-reduced-motion:reduce){.why-media img{transition:none}}
+
+/* embarcaciones no disponibles */
+.tabs[hidden],.panel[hidden]{display:none}
+.boat.off .boat-img img{filter:grayscale(.85) brightness(.85)}
+.boat.off .thumbs{opacity:.5;pointer-events:none}
+.boat.off .boat-tag{background:rgba(14,27,44,.92);color:var(--accent)}
+.btn.is-off{background:var(--sand);color:var(--muted);cursor:not-allowed;pointer-events:none}

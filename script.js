@@ -1,3 +1,7 @@
+// Embarcaciones disponibles para reservar. Pon null para habilitar todas de nuevo.
+const AVAILABLE = ['lori3'];
+const isAvail = id => !AVAILABLE || AVAILABLE.includes(id);
+
 // Nav: fondo al hacer scroll + menú móvil
 const nav = document.getElementById('nav');
 const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
@@ -19,6 +23,7 @@ links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
 const tabs = document.querySelectorAll('.tab');
 const panels = document.querySelectorAll('.panel');
 function showTab(id) {
+  if (!isAvail(id)) return;
   tabs.forEach(t => { const on = t.dataset.tab === id; t.classList.toggle('active', on); t.setAttribute('aria-selected', String(on)); });
   panels.forEach(p => p.classList.toggle('active', p.dataset.panel === id));
 }
@@ -148,6 +153,7 @@ const TRIPS = {};
   const en = document.documentElement.lang === 'en';
   const fmt = n => n.toLocaleString(en ? 'en-US' : 'es-MX');
   document.querySelectorAll('.panel').forEach(panel => {
+    if (!isAvail(panel.dataset.panel)) { panel.hidden = true; panel.classList.remove('active'); const tb = document.querySelector('.tab[data-tab="' + panel.dataset.panel + '"]'); if (tb) tb.hidden = true; return; }
     const tab = document.querySelector('.tab[data-tab="' + panel.dataset.panel + '"]');
     const boat = tab ? tab.textContent.split('\u00b7')[0].trim() : '';
     panel.querySelectorAll('.card').forEach(card => {
@@ -273,7 +279,7 @@ const TRIPS = {};
     let ang;
     if (t.shared) ang = '<p class="bk-hint">' + L.sharedNote + '</p>';
     else ang = '<div class="bk-n">' + Array.from({ length: t.cap }, (_, i) => '<button type="button" class="bk-opt' + (i + 1 === S.guests ? ' sel' : '') + '" data-g="' + (i + 1) + '">' + (i + 1) + '</button>').join('') + '</div><p class="bk-hint">' + L.max(t.cap) + '</p>';
-    body.innerHTML = '<p class="bk-l">' + L.boat + '</p><div class="bk-opts c3">' + boatOpts + '</div><p class="bk-l">' + L.trip + '</p><div class="bk-opts">' + tripOpts + '</div><p class="bk-l">' + L.anglers + '</p>' + ang + '<p class="bk-l">' + L.notes + '</p><textarea class="bk-in" id="bkNotes" rows="2" placeholder="' + L.notesPh + '"></textarea><div class="bk-foot"><button type="button" class="bk-back">' + L.back + '</button><button type="button" class="bk-go" id="bkGo">' + L.cont + ' →</button></div>';
+    body.innerHTML = (boats.length > 1 ? '<p class="bk-l">' + L.boat + '</p><div class="bk-opts c3">' + boatOpts + '</div>' : '') + '<p class="bk-l">' + L.trip + '</p><div class="bk-opts">' + tripOpts + '</div><p class="bk-l">' + L.anglers + '</p>' + ang + '<p class="bk-l">' + L.notes + '</p><textarea class="bk-in" id="bkNotes" rows="2" placeholder="' + L.notesPh + '"></textarea><div class="bk-foot"><button type="button" class="bk-back">' + L.back + '</button><button type="button" class="bk-go" id="bkGo">' + L.cont + ' →</button></div>';
     body.querySelector('#bkNotes').value = S.notes;
     body.querySelector('#bkNotes').oninput = e => { S.notes = e.target.value; };
     body.querySelectorAll('[data-boat]').forEach(b => b.onclick = () => { S.boat = b.dataset.boat; S.trip = featuredIdx(S.boat); S.guests = Math.min(S.guests, TRIPS[S.boat][S.trip].cap); renderTrip(); });
@@ -337,7 +343,7 @@ const TRIPS = {};
   document.addEventListener('keydown', e => { if (!ov.hidden && e.key === 'Escape') close(); });
 
   boats.forEach(id => TRIPS[id].forEach((t, i) => t.btn.addEventListener('click', () => { pre = { boat: id, trip: i }; })));
-  document.querySelectorAll('a[data-boat]').forEach(l => l.addEventListener('click', () => { const id = l.dataset.boat; if (TRIPS[id]) pre = { boat: id, trip: featuredIdx(id) }; }));
+  document.querySelectorAll('.boat a[data-boat]').forEach(l => l.addEventListener('click', () => { const id = l.dataset.boat; if (TRIPS[id]) pre = { boat: id, trip: featuredIdx(id) }; }));
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href="#reservar"],[data-book]');
     if (a) { e.preventDefault(); open(); }
@@ -429,4 +435,26 @@ const TRIPS = {};
   const set = i => { lis.forEach((l, n) => l.classList.toggle('on', n === i)); imgs.forEach((m, n) => m.classList.toggle('on', n === i)); };
   const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) set(parseInt(e.target.dataset.i, 10)); }), { rootMargin: '-40% 0px -40% 0px' });
   lis.forEach(l => { obs.observe(l); l.addEventListener('mouseenter', () => set(parseInt(l.dataset.i, 10))); });
+})();
+
+// Flota: las embarcaciones no disponibles se muestran atenuadas y sin reserva
+(() => {
+  if (!AVAILABLE) return;
+  const en = document.documentElement.lang === 'en';
+  document.querySelectorAll('.boat a[data-boat]').forEach(a => {
+    if (isAvail(a.dataset.boat)) return;
+    const boat = a.closest('.boat');
+    if (boat) {
+      boat.classList.add('off');
+      const tag = boat.querySelector('.boat-tag');
+      if (tag) tag.textContent = en ? 'Not available right now' : 'No disponible por ahora';
+    }
+    a.removeAttribute('href');
+    a.setAttribute('aria-disabled', 'true');
+    a.classList.add('is-off');
+    a.textContent = en ? 'Not available right now' : 'No disponible por ahora';
+  });
+  const only = AVAILABLE.length === 1;
+  const tabs = document.querySelector('.tabs');
+  if (tabs && only) tabs.hidden = true;
 })();
