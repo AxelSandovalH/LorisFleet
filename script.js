@@ -187,7 +187,7 @@ const TRIPS = {};
   // Si algún día hay backend, pon aquí la URL: recibirá un POST con la solicitud en JSON.
   const BOOKING_ENDPOINT = '';
   const waBase = ((document.querySelector('.wa-float') || {}).href || 'https://wa.me/').split('?')[0];
-  const mailTo = 'reservas@lorisfleet.com';
+  const mailTo = 'jmichel.rls@gmail.com';
   const L = en ? {
     eyebrow: "LORI'S FLEET CHARTER", title: 'BOOK YOUR TRIP', close: 'Close', back: '← Back', cont: 'CONTINUE',
     pickDate: 'SELECT A DATE', contDate: d => 'CONTINUE — ' + d, boat: 'Boat', trip: 'Trip type', anglers: 'Number of anglers',
