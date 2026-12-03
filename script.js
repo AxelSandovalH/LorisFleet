@@ -197,22 +197,22 @@ const TRIPS = {};
   const waBase = ((document.querySelector('.wa-float') || {}).href || 'https://wa.me/').split('?')[0];
   const mailTo = 'jmichel.rls@gmail.com';
   const L = en ? {
-    eyebrow: "LORI'S FLEET CHARTER", title: 'BOOK YOUR TRIP', close: 'Close', back: '← Back', cont: 'CONTINUE',
+    eyebrow: "LORI III SPORTFISHING CHARTER", title: 'BOOK YOUR TRIP', close: 'Close', back: '← Back', cont: 'CONTINUE',
     pickDate: 'SELECT A DATE', contDate: d => 'CONTINUE — ' + d, boat: 'Boat', trip: 'Trip type', anglers: 'Number of anglers',
     max: n => 'Max ' + n + ' anglers on this boat', sharedNote: 'Shared tour: price covers 2 seats', notes: 'Special requests / notes',
     notesPh: 'Target species, experience level, anything we should know…', name: 'Full name', phone: 'WhatsApp', email: 'Email',
     namePh: 'John Smith', phonePh: '+1 555 000 0000', emailPh: 'you@email.com', date: 'Date', ang: 'Anglers', total: 'Total',
-    confirm: 'CONFIRM BOOKING', upTo: n => 'Up to ' + n + ' anglers', hi: "Hi, I'd like to book a charter with Lori's Fleet:",
+    confirm: 'CONFIRM BOOKING', upTo: n => 'Up to ' + n + ' anglers', hi: "Hi, I'd like to book a charter with Lori III Sportfishing:",
     k: { boat: 'Boat', trip: 'Trip', date: 'Date', ang: 'Anglers', name: 'Name', phone: 'WhatsApp', email: 'Email', notes: 'Notes', total: 'Estimated total' },
     doneT: 'REQUEST READY!', doneP: 'One last step: send it on WhatsApp so the captain can confirm availability. Nothing is charged now.',
     sendWa: 'SEND ON WHATSAPP', sendMail: 'Send by email instead', closeBtn: 'Close', subj: 'Charter booking request', seats: '2 seats', pp: 'per angler'
   } : {
-    eyebrow: "CHARTER LORI'S FLEET", title: 'RESERVA TU SALIDA', close: 'Cerrar', back: '← Atrás', cont: 'CONTINUAR',
+    eyebrow: "CHARTER LORI III SPORTFISHING", title: 'RESERVA TU SALIDA', close: 'Cerrar', back: '← Atrás', cont: 'CONTINUAR',
     pickDate: 'ELIGE UNA FECHA', contDate: d => 'CONTINUAR — ' + d, boat: 'Embarcación', trip: 'Tipo de salida', anglers: 'Número de pescadores',
     max: n => 'Máximo ' + n + ' pescadores en este barco', sharedNote: 'Tour compartido: el precio cubre 2 lugares', notes: 'Peticiones especiales / notas',
     notesPh: 'Especie que buscas, nivel de experiencia, algo que debamos saber…', name: 'Nombre completo', phone: 'WhatsApp', email: 'Correo',
     namePh: 'Juan Pérez', phonePh: '+52 314 000 0000', emailPh: 'tu@correo.com', date: 'Fecha', ang: 'Pescadores', total: 'Total',
-    confirm: 'CONFIRMAR RESERVA', upTo: n => 'Hasta ' + n + ' pescadores', hi: 'Hola, quiero reservar un charter con Lori’s Fleet:',
+    confirm: 'CONFIRMAR RESERVA', upTo: n => 'Hasta ' + n + ' pescadores', hi: 'Hola, quiero reservar un charter con Lori III Sportfishing:',
     k: { boat: 'Barco', trip: 'Salida', date: 'Fecha', ang: 'Pescadores', name: 'Nombre', phone: 'WhatsApp', email: 'Correo', notes: 'Notas', total: 'Total estimado' },
     doneT: '¡SOLICITUD LISTA!', doneP: 'Un último paso: envíala por WhatsApp para que el capitán confirme disponibilidad. No se cobra nada ahora.',
     sendWa: 'ENVIAR POR WHATSAPP', sendMail: 'Enviar por correo', closeBtn: 'Cerrar', subj: 'Solicitud de reserva de charter', seats: '2 lugares', pp: 'por pescador'
@@ -358,14 +358,14 @@ const TRIPS = {};
   if (!float) return;
   const wa = 'https://wa.me/523141639998';
   const T = en ? {
-    name: "Lori's Fleet", status: 'Usually replies in minutes', hi: 'Hi! \u{1F44B} Thanks for stopping by. What can we help you with?',
+    name: "Lori III Sportfishing", status: 'Usually replies in minutes', hi: 'Hi! \u{1F44B} Thanks for stopping by. What can we help you with?',
     q: ['I want to book a charter', 'Rates and trip lengths', 'Fishing with family or kids', 'Another question'],
-    book: 'Book with date and price', msgs: ["Hi, I'd like to book a charter with Lori's Fleet.", "Hi, could you tell me the rates and trip lengths?", "Hi, we're planning to fish with family and kids. What do you recommend?", 'Hi, I have a question about your charters.'],
+    book: 'Book with date and price', msgs: ["Hi, I'd like to book a charter with Lori III Sportfishing.", "Hi, could you tell me the rates and trip lengths?", "Hi, we're planning to fish with family and kids. What do you recommend?", 'Hi, I have a question about your charters.'],
     your: 'Your name (optional)', msgLabel: 'Your message', go: 'CONTINUE ON WHATSAPP', note: "You'll chat directly with the captain's team on WhatsApp.", close: 'Close', open: 'WhatsApp chat', sig: 'My name is '
   } : {
-    name: "Lori's Fleet", status: 'Normalmente responde en minutos', hi: '¡Hola! \u{1F44B} Gracias por escribirnos. ¿En qué podemos ayudarte?',
+    name: "Lori III Sportfishing", status: 'Normalmente responde en minutos', hi: '¡Hola! \u{1F44B} Gracias por escribirnos. ¿En qué podemos ayudarte?',
     q: ['Quiero reservar un charter', 'Precios y duración de salidas', 'Pescar con familia o niños', 'Otra pregunta'],
-    book: 'Reservar con fecha y precio', msgs: ['Hola, quiero reservar un charter con Lori’s Fleet.', 'Hola, ¿me pueden compartir los precios y la duración de las salidas?', 'Hola, vamos a pescar en familia con niños. ¿Qué nos recomiendan?', 'Hola, tengo una pregunta sobre sus charters.'],
+    book: 'Reservar con fecha y precio', msgs: ['Hola, quiero reservar un charter con Lori III Sportfishing.', 'Hola, ¿me pueden compartir los precios y la duración de las salidas?', 'Hola, vamos a pescar en familia con niños. ¿Qué nos recomiendan?', 'Hola, tengo una pregunta sobre sus charters.'],
     your: 'Tu nombre (opcional)', msgLabel: 'Tu mensaje', go: 'CONTINUAR EN WHATSAPP', note: 'Hablarás directo con el equipo del capitán por WhatsApp.', close: 'Cerrar', open: 'Chat de WhatsApp', sig: 'Me llamo '
   };
   const box = document.createElement('div');
